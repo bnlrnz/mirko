@@ -67,9 +67,26 @@ button.primary:disabled { opacity: 0.6; cursor: wait; }
 }
 .alert-chip.blocked { color: var(--danger); }
 
-.error-banner {
-  background: #fdecea; color: var(--danger); padding: 8px 16px;
-  border-bottom: 1px solid #f5c2bd; font-weight: 500;
+.error-toast {
+  position: fixed; right: 16px; bottom: 16px; z-index: 40;
+  display: flex; flex-direction: column;
+  width: min(460px, calc(100vw - 32px)); max-height: min(40vh, 320px);
+  background: #fdecea; color: var(--danger);
+  border: 1px solid #f5c2bd; border-left: 4px solid var(--danger);
+  border-radius: 8px; box-shadow: 0 10px 32px rgba(15, 23, 42, 0.2);
+}
+.error-toast-header {
+  display: flex; align-items: center; gap: 8px;
+  padding: 8px 8px 0 12px; font-weight: 600;
+}
+.error-toast-header button {
+  margin-left: auto; border: 0; background: none; color: inherit;
+  font-size: 18px; line-height: 1; padding: 2px 6px; border-radius: 4px;
+}
+.error-toast-header button:hover { background: rgba(180, 35, 24, 0.12); }
+.error-toast-message {
+  margin: 4px 0 0; padding: 0 12px 12px; overflow-y: auto;
+  white-space: pre-wrap; overflow-wrap: anywhere; font-weight: 500;
 }
 
 .three-pane {

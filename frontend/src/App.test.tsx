@@ -990,6 +990,28 @@ describe("App", () => {
     );
   });
 
+  it("shows errors in a dismissible overlay", async () => {
+    const original = fetchMock.getMockImplementation();
+    fetchMock.mockImplementation(async (input, init) => {
+      if (String(input) === "/api/sync/status") {
+        return new Response(`FTP unreachable. ${"x".repeat(200)}`, {
+          status: 502,
+          statusText: "Bad Gateway",
+        });
+      }
+      return original ? original(input, init) : json({});
+    });
+
+    render(<App />);
+    const alert = await screen.findByRole("alert");
+    expect(alert).toHaveTextContent(/FTP unreachable/);
+    expect(alert).toHaveClass("error-toast");
+    fireEvent.click(
+      within(alert).getByRole("button", { name: "Dismiss error" }),
+    );
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+  });
+
   it("edits settings and uploads an allocation workbook", async () => {
     render(<App />);
     fireEvent.click(await screen.findByRole("button", { name: "Settings" }));

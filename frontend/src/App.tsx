@@ -835,8 +835,18 @@ export default function App() {
         onEnableNotifications={() => void enableNotifications()}
       />
       {error ? (
-        <div className="error-banner" role="alert">
-          {error}
+        <div className="error-toast" role="alert">
+          <div className="error-toast-header">
+            <strong>Error</strong>
+            <button
+              type="button"
+              aria-label="Dismiss error"
+              onClick={() => setError(null)}
+            >
+              ×
+            </button>
+          </div>
+          <p className="error-toast-message">{error}</p>
         </div>
       ) : null}
       <main className="three-pane">
